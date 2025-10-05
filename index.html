@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List App</title>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/babel-standalone@7.22.9/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <div id="root" class="min-h-screen bg-gray-100 flex items-center justify-center"></div>
+  <script type="text/babel">
+    function App() {
+      const [todos, setTodos] = React.useState([]);
+      const [input, setInput] = React.useState('');
+
+      const addTodo = () => {
+        if (input.trim()) {
+          setTodos([...todos, { id: Date.now(), text: input, completed: false }]);
+          setInput('');
+        }
+      };
+
+      const toggleTodo = (id) => {
+        setTodos(todos.map(todo =>
+          todo.id === id ? { ...todo, completed: !todo.completed } : todo
+        ));
+      };
+
+      const deleteTodo = (id) => {
+        setTodos(todos.filter(todo => todo.id !== id));
+      };
+
+      return (
+        <div className="w-full max-w-md p-6 bg-white rounded-lg shadow-lg">
+          <h1 className="text-2xl font-bold mb-4 text-center">To-Do List</h1>
+          <div className="flex mb-4">
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              className="flex-1 p-2 border rounded-l-lg"
+              placeholder="Add a new task"
+            />
+            <button
+              onClick={addTodo}
+              className="p-2 bg-blue-500 text-white rounded-r-lg hover:bg-blue-600"
+            >
+              Add
+            </button>
+          </div>
+          <ul>
+            {todos.map(todo => (
+              <li
+                key={todo.id}
+                className="flex justify-between items-center p-2 border-b"
+              >
+                <span
+                  onClick={() => toggleTodo(todo.id)}
+                  className={`cursor-pointer ${todo.completed ? 'line-through text-gray-500' : ''}`}
+                >
+                  {todo.text}
+                </span>
+                <button
+                  onClick={() => deleteTodo(todo.id)}
+                  className="text-red-500 hover:text-red-700"
+                >
+                  Delete
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>
